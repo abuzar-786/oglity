@@ -10,7 +10,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onApplyClick }) => {
 
   const goodFitPoints = [
     'Established premium car detailing studio',
-    'Preferably ₹5L+ monthly revenue',
+    'Preferably ₹3L+ monthly revenue',
     'Capacity for more premium customers',
     'Ready to invest consistently in growth',
   ];

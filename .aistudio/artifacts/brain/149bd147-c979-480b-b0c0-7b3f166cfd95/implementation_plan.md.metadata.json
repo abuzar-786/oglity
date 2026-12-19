@@ -1,6 +1,0 @@
-{
-  "summary":  "Implementation plan to transition the VSL player from cross-origin YouTube iframe to a native direct MP4 video player with zero YouTube UI, zero zoom/cropping, drag-and-drop video upload, and custom high-contrast lime controls.",
-  "updatedAt":  "2026-10-23T09:16:51.980799142Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}

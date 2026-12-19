@@ -209,7 +209,7 @@ export const FinalCTASection: React.FC = () => {
 
               <div className="self-start sm:self-auto flex items-center gap-2 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-[#16191D] border border-[#262C32] rounded-[6px] text-xs font-mono text-[#F1F0EC]">
                 <Clock className="w-3.5 h-3.5 text-[#C7F000]" />
-                <span className="text-[#C7F000] font-bold">30 MIN</span>
+                <span className="text-[#C7F000] font-bold">20 MIN</span>
                 <span className="text-[#A6ADB5]">SUITABLE STUDIOS ONLY</span>
               </div>
             </div>
@@ -218,7 +218,7 @@ export const FinalCTASection: React.FC = () => {
             <div className="w-full rounded-[10px] overflow-hidden bg-[#111315] border border-[#252A2E]">
               <div
                 className="calendly-inline-widget w-full"
-                data-url="https://calendly.com/abuzargour1188/30min"
+                data-url="https://calendly.com/abuzargour1188/30-minute-premium-business-consultation?month=2026-12&date=2026-12-19"
                 style={{ minWidth: '100%', height: '780px' }}
               />
             </div>
@@ -226,7 +226,7 @@ export const FinalCTASection: React.FC = () => {
             {/* Microcopy & Operational Accuracy Note */}
             <div className="mt-3.5 pt-3 border-t border-[#252A2E] text-center">
               <p className="text-xs sm:text-[13px] text-[#CAD0D6] font-sans leading-relaxed">
-                Free 30-minute studio fit call. Personalized 3-3-3 analysis, ROI Calculator and Money Map are prepared for suitable studios after reviewing their booking details. Estimates depend on available business data.
+                Free 20-minute studio fit call. Personalized 3-3-3 analysis, ROI Calculator and Money Map are prepared for suitable studios after reviewing their booking details. Estimates depend on available business data.
               </p>
             </div>
           </div>
