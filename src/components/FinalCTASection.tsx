@@ -1,90 +1,10 @@
-import React, { useEffect, useRef } from 'react';
-import { Search, Target, TrendingUp, Calculator, GitFork, Calendar, Clock } from 'lucide-react';
+import React from 'react';
+import { Search, Target, TrendingUp, Calculator, GitFork, Clock, ExternalLink } from 'lucide-react';
 import { GridBackground } from './ui/GridBackground';
 
-declare global {
-  interface Window {
-    Calendly?: {
-      initInlineWidgets: () => void;
-    };
-    fbq?: (action: string, eventName: string, params?: Record<string, any>) => void;
-  }
-}
+const GHL_BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/hNvGHTuPnYNtbAm5m28S';
 
 export const FinalCTASection: React.FC = () => {
-  const hasTrackedBookingRef = useRef(false);
-
-  useEffect(() => {
-    // 1. Listen for Calendly's postMessage events
-    const handleCalendlyMessage = (e: MessageEvent) => {
-      // Verify origin is https://calendly.com
-      if (e.origin !== 'https://calendly.com') {
-        return;
-      }
-
-      let data = e.data;
-      if (typeof data === 'string') {
-        try {
-          data = JSON.parse(data);
-        } catch {
-          return;
-        }
-      }
-
-      if (!data || typeof data !== 'object') {
-        return;
-      }
-
-      // Fire only when appointment is confirmed (calendly.event_scheduled)
-      if (data.event === 'calendly.event_scheduled') {
-        if (hasTrackedBookingRef.current) {
-          console.log('[Meta Pixel] Calendly booking already tracked during this session.');
-          return;
-        }
-
-        hasTrackedBookingRef.current = true;
-        console.log('[Meta Pixel] Confirmed Calendly booking detected (calendly.event_scheduled):', data);
-
-        if (typeof window.fbq === 'function') {
-          window.fbq('track', 'Schedule');
-          window.fbq('track', 'CompleteRegistration');
-          console.log('[Meta Pixel] Successfully fired: fbq("track", "Schedule") & fbq("track", "CompleteRegistration")');
-        } else {
-          console.warn('[Meta Pixel] window.fbq is not available on window object.');
-        }
-      }
-    };
-
-    window.addEventListener('message', handleCalendlyMessage);
-
-    // 2. Dynamically mount Calendly external widget script
-    const script = document.createElement('script');
-    script.src = 'https://assets.calendly.com/assets/external/widget.js';
-    script.async = true;
-    document.body.appendChild(script);
-
-    script.onload = () => {
-      if (window.Calendly && typeof window.Calendly.initInlineWidgets === 'function') {
-        window.Calendly.initInlineWidgets();
-      }
-    };
-
-    if (window.Calendly && typeof window.Calendly.initInlineWidgets === 'function') {
-      window.Calendly.initInlineWidgets();
-    }
-
-    return () => {
-      window.removeEventListener('message', handleCalendlyMessage);
-      try {
-        if (script.parentNode) {
-          script.parentNode.removeChild(script);
-        }
-      } catch {
-        // ignore
-      }
-    };
-  }, []);
-
   const analysisElements = [
     {
       num: '01',
@@ -143,7 +63,7 @@ export const FinalCTASection: React.FC = () => {
             <div className="mt-2.5 text-xs sm:text-sm md:text-base text-[#CAD0D6] font-sans leading-relaxed space-y-1">
               <p>Getting enquiries but struggling to turn them into showroom visits?</p>
               <p className="text-[#A6ADB5]">
-                Book a free 30-minute call to uncover gaps in your marketing, follow-ups and booking process.
+                Book a free 20-minute Discovery Call to uncover gaps in your marketing, follow-ups and booking process.
               </p>
             </div>
           </div>
@@ -190,7 +110,7 @@ export const FinalCTASection: React.FC = () => {
           </div>
 
           {/* =========================================================
-              3. CALENDLY SCHEDULER CONTAINER
+              3. GOHIGHLEVEL BOOKING CONTAINER
              ========================================================= */}
           <div
             id="qualification-funnel-card"
@@ -214,19 +134,36 @@ export const FinalCTASection: React.FC = () => {
               </div>
             </div>
 
-            {/* Embedded Calendly Inline Widget */}
+            {/* Embedded GoHighLevel Inline Booking Widget */}
             <div className="w-full rounded-[10px] overflow-hidden bg-[#111315] border border-[#252A2E]">
-              <div
-                className="calendly-inline-widget w-full"
-                data-url="https://calendly.com/abuzargour1188/30-minute-premium-business-consultation?month=2026-12&date=2026-12-19"
-                style={{ minWidth: '100%', height: '780px' }}
+              <iframe
+                src={GHL_BOOKING_URL}
+                title="Book a 20-minute Discovery Call with Oglity"
+                className="block w-full border-0 h-[1080px] sm:h-[900px] lg:h-[820px] min-h-[780px]"
+                referrerPolicy="no-referrer-when-downgrade"
               />
+            </div>
+
+            {/* Direct Booking Fallback Link */}
+            <div className="mt-3 text-center">
+              <p className="text-xs text-[#A6ADB5] font-sans">
+                Calendar not loading properly?{' '}
+                <a
+                  href={GHL_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#C7F000] hover:text-[#D5FA10] font-medium underline underline-offset-2 transition-colors"
+                >
+                  <span>Open booking calendar in a new tab</span>
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+              </p>
             </div>
 
             {/* Microcopy & Operational Accuracy Note */}
             <div className="mt-3.5 pt-3 border-t border-[#252A2E] text-center">
               <p className="text-xs sm:text-[13px] text-[#CAD0D6] font-sans leading-relaxed">
-                Free 20-minute studio fit call. Personalized 3-3-3 analysis, ROI Calculator and Money Map are prepared for suitable studios after reviewing their booking details. Estimates depend on available business data.
+                Free 20-minute Discovery Call. Personalized 3-3-3 analysis, ROI Calculator and Money Map are prepared for suitable studios after reviewing their booking details. Estimates depend on available business data.
               </p>
             </div>
           </div>

@@ -44,7 +44,7 @@ export const StickyConversionBar: React.FC<StickyConversionBarProps> = ({ onBook
             <span className="w-1.5 h-1.5 rounded-full bg-[#C7F000]" />
             <span className="text-xs font-bold text-[#F1F0EC] truncate">Studio Leakage Analysis</span>
           </div>
-          <span className="text-[10px] text-[#CAD0D6] truncate">Free 30-min studio fit call</span>
+          <span className="text-[10px] text-[#CAD0D6] truncate">Free 20-min Discovery Call</span>
         </div>
 
         <Button

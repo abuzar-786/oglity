@@ -71,7 +71,7 @@ export const GrowthAuditModal: React.FC<GrowthAuditModalProps> = ({ isOpen, onCl
         <div className="px-6 py-3 bg-[#252A2E]/50 border-b border-[#252A2E] flex items-center justify-between text-xs font-['Plus_Jakarta_Sans',sans-serif] tracking-wider text-[#B8BEC4]">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 bg-[#C7F000]" />
-            <span>Private 30-Min Diagnostic // 1-on-1 Studio Audit</span>
+            <span>Private 20-Min Diagnostic // 1-on-1 Studio Audit</span>
           </div>
           <button
             type="button"
@@ -169,7 +169,7 @@ export const GrowthAuditModal: React.FC<GrowthAuditModalProps> = ({ isOpen, onCl
                       <Calendar className="w-3.5 h-3.5" />
                       Select Audit Slot
                     </span>
-                    <span className="text-[11px] text-[#B8BEC4]/70">30 Min &bull; Zoom / Meet</span>
+                    <span className="text-[11px] text-[#B8BEC4]/70">20 Min &bull; Zoom / Meet</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -218,7 +218,7 @@ export const GrowthAuditModal: React.FC<GrowthAuditModalProps> = ({ isOpen, onCl
 
                 <div className="pt-2">
                   <Button variant="primary" size="lg" className="w-full font-bold" type="submit">
-                    Confirm 30-Min Growth Audit Slot →
+                    Confirm 20-Min Growth Audit Slot →
                   </Button>
                 </div>
               </form>

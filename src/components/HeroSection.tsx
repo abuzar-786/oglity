@@ -11,7 +11,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenAuditModal,
   onExploreSystem,
 }) => {
-  const handleScrollToCalendly = () => {
+  const handleScrollToBooking = () => {
     if (onOpenAuditModal) {
       onOpenAuditModal();
     }
@@ -68,7 +68,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div>
                   <button
                     type="button"
-                    onClick={handleScrollToCalendly}
+                    onClick={handleScrollToBooking}
                     className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-[8px] bg-[#C7F000] text-[#111315] font-['Space_Grotesk',sans-serif] font-extrabold text-xs sm:text-sm tracking-wider uppercase hover:bg-[#D5FA10] active:scale-[0.99] transition-all cursor-pointer shadow-[0_0_20px_rgba(199,240,0,0.3)] hover:shadow-[0_0_30px_rgba(199,240,0,0.45)] text-center"
                   >
                     BOOK A FREE LEAKAGE ANALYSIS CALL →
@@ -87,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 {/* Desktop Microcopy */}
                 <p className="text-[11.5px] text-[#A6ADB5] font-sans leading-relaxed italic pt-0.5">
-                  30-minute fit call. Personalized 3-3-3 analysis for eligible studios after review.
+                  20-minute Discovery Call. Personalized 3-3-3 analysis for eligible studios after review.
                 </p>
               </div>
             </div>
@@ -109,7 +109,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="block lg:hidden mt-4 space-y-2">
                 <button
                   type="button"
-                  onClick={handleScrollToCalendly}
+                  onClick={handleScrollToBooking}
                   className="w-full inline-flex items-center justify-center px-5 py-3.5 rounded-[8px] bg-[#C7F000] text-[#111315] font-['Space_Grotesk',sans-serif] font-extrabold text-xs sm:text-sm tracking-wider uppercase hover:bg-[#D5FA10] active:scale-[0.99] transition-all cursor-pointer shadow-[0_0_20px_rgba(199,240,0,0.3)] text-center"
                 >
                   BOOK A FREE LEAKAGE ANALYSIS CALL →
@@ -117,7 +117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 {/* Mobile Microcopy */}
                 <p className="text-[11px] text-[#A6ADB5] font-sans text-center italic">
-                  30-minute fit call. Personalized 3-3-3 analysis for eligible studios after review.
+                  20-minute Discovery Call. Personalized 3-3-3 analysis for eligible studios after review.
                 </p>
               </div>
             </div>
