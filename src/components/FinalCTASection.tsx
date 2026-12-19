@@ -134,30 +134,47 @@ export const FinalCTASection: React.FC = () => {
               </div>
             </div>
 
-            {/* Embedded GoHighLevel Inline Booking Widget */}
-            <div className="w-full rounded-[10px] overflow-hidden bg-[#111315] border border-[#252A2E]">
-              <iframe
-                src={GHL_BOOKING_URL}
-                title="Book a 20-minute Discovery Call with Oglity"
-                className="block w-full border-0 h-[1080px] sm:h-[900px] lg:h-[820px] min-h-[780px]"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            {/* Mobile (<768px): Direct high-contrast booking link (avoids iframe slot clipping) */}
+            <div className="md:hidden py-2">
+              <a
+                href={GHL_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-5 rounded-[10px] bg-[#C7F000] text-[#111315] font-['Space_Grotesk',sans-serif] font-extrabold text-sm tracking-wide hover:bg-[#D5FA10] active:scale-[0.99] transition-all shadow-[0_0_25px_rgba(199,240,0,0.25)] flex items-center justify-center text-center"
+              >
+                Choose a date &amp; time →
+              </a>
+              <p className="mt-2.5 text-center text-[11.5px] text-[#A6ADB5] font-sans leading-snug">
+                Opens the 20-minute Discovery Call calendar in a new tab.
+              </p>
             </div>
 
-            {/* Direct Booking Fallback Link */}
-            <div className="mt-3 text-center">
-              <p className="text-xs text-[#A6ADB5] font-sans">
-                Calendar not loading properly?{' '}
-                <a
-                  href={GHL_BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#C7F000] hover:text-[#D5FA10] font-medium underline underline-offset-2 transition-colors"
-                >
-                  <span>Open booking calendar in a new tab</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" />
-                </a>
-              </p>
+            {/* Desktop (>=768px): Embedded GoHighLevel Inline Booking Widget & Fallback */}
+            <div className="hidden md:block">
+              <div className="w-full rounded-[10px] overflow-hidden bg-[#111315] border border-[#252A2E]">
+                <iframe
+                  src={GHL_BOOKING_URL}
+                  title="Book a 20-minute Discovery Call with Oglity"
+                  className="block w-full border-0 h-[1080px] sm:h-[900px] lg:h-[820px] min-h-[780px]"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              {/* Direct Booking Fallback Link */}
+              <div className="mt-3 text-center">
+                <p className="text-xs text-[#A6ADB5] font-sans">
+                  Calendar not loading properly?{' '}
+                  <a
+                    href={GHL_BOOKING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#C7F000] hover:text-[#D5FA10] font-medium underline underline-offset-2 transition-colors"
+                  >
+                    <span>Open booking calendar in a new tab</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </a>
+                </p>
+              </div>
             </div>
 
             {/* Microcopy & Operational Accuracy Note */}
