@@ -2,7 +2,7 @@ import React from 'react';
 import { Search, Target, TrendingUp, Calculator, GitFork, Clock, ExternalLink } from 'lucide-react';
 import { GridBackground } from './ui/GridBackground';
 
-const GHL_BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/hNvGHTuPnYNtbAm5m28S';
+const GHL_BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/peWU6JY88Zs9k3PMuG85';
 
 export const FinalCTASection: React.FC = () => {
   const analysisElements = [
